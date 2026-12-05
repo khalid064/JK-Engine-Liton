@@ -20,7 +20,7 @@
     const ratioClass = aspectRatio === "9:16" ? " ratio-portrait" : "";
     if (host === "facebook.com" || host.endsWith(".facebook.com") || host === "fb.watch") {
       const embed = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(parsed.href) + "&show_text=0";
-      return '<div class="gallery-video-frame' + ratioClass + '" style="aspect-ratio:' + ratio + '"><iframe src="' + safe(embed) + '" title="' + safe(title) + '" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>';
+      return '<div class="gallery-video-frame" style="aspect-ratio:16 / 9"><iframe src="' + safe(embed) + '" title="' + safe(title) + '" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>';
     }
     if (host === "canva.com" || host.endsWith(".canva.com")) {
       if (!/^\/design\/[^/]+\/[^/]+\/watch\/?$/.test(parsed.pathname)) {
