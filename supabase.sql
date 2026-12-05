@@ -53,3 +53,11 @@ create policy "admins manage settings" on public.site_settings for all to authen
 -- Setup: create an Auth user in Supabase Dashboard > Authentication > Users.
 -- Then insert that user's UUID here (never make all authenticated users admins):
 -- insert into public.admin_users(user_id) values ('YOUR_AUTH_USER_UUID');
+
+-- Gallery video aspect ratio support (safe to run on an existing project).
+alter table public.gallery add column if not exists aspect_ratio text not null default '16:9';
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'gallery_aspect_ratio_check' and conrelid = 'public.gallery'::regclass) then
+    alter table public.gallery add constraint gallery_aspect_ratio_check check (aspect_ratio in ('9:16','1:1','16:9'));
+  end if;
+end $$;
