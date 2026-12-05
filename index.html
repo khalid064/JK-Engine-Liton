@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Coming Soon</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #070d17;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 30px;
+    animation: fadeIn 1.5s ease;
+}
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 25px;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #2f7bff, #27d3ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 18px;
+}
+
+p {
+    font-size: 18px;
+    color: #a8b8ce;
+    letter-spacing: 2px;
+}
+
+.loader {
+    width: 180px;
+    height: 4px;
+    background: #1b2c47;
+    border-radius: 10px;
+    margin: 35px auto 0;
+    overflow: hidden;
+}
+
+.loader span {
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg, #2f7bff, #27d3ff);
+    border-radius: 10px;
+    animation: loading 2s ease-in-out infinite;
+}
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #167bff;
+    filter: blur(150px);
+    opacity: 0.15;
+    z-index: -1;
+}
+
+@keyframes loading {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(450%); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+    <div class="icon">🚀</div>
+
+    <h1>Website Coming Soon...</h1>
+
+    <p>Please wait.</p>
+
+    <div class="loader">
+        <span></span>
+    </div>
+</div>
+
+</body>
+</html>
