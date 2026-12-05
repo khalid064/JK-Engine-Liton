@@ -16,6 +16,8 @@
     try { parsed = new URL(url); } catch { return '<p class="gallery-media-error">ভিডিও লিংকটি সঠিক নয়।</p>'; }
     if (!["https:", "http:"].includes(parsed.protocol)) return '<p class="gallery-media-error">এই ভিডিও লিংকটি ব্যবহার করা যাবে না।</p>';
     const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    const ratio = ({ "9:16": "9 / 16", "1:1": "1 / 1", "16:9": "16 / 9" })[aspectRatio] || "16 / 9";
+    const ratioClass = aspectRatio === "9:16" ? " ratio-portrait" : "";
     if (host === "facebook.com" || host.endsWith(".facebook.com") || host === "fb.watch") {
       const embed = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(parsed.href) + "&show_text=0";
       return '<div class="gallery-video-frame' + ratioClass + '" style="aspect-ratio:' + ratio + '"><iframe src="' + safe(embed) + '" title="' + safe(title) + '" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>';
