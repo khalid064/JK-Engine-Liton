@@ -1,8 +1,40 @@
 (() => {
   const $ = (s) => document.querySelector(s);
   $("#year").textContent = new Date().getFullYear();
-  $("#menuBtn").addEventListener("click", () => $("#nav").classList.toggle("open"));
-  $("#nav").querySelectorAll("a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
+  const menuBtn = $("#menuBtn");
+  const nav = $("#nav");
+  const navLinks = [...nav.querySelectorAll("a")];
+  const closeMenu = () => {
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "মেনু খুলুন");
+  };
+  menuBtn.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.setAttribute("aria-label", isOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন");
+  });
+  navLinks.forEach(a => a.addEventListener("click", () => {
+    closeMenu();
+    navLinks.forEach(link => link.classList.toggle("active", link === a));
+  }));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenu(); });
+  document.addEventListener("click", e => {
+    if (window.innerWidth <= 800 && nav.classList.contains("open") && !nav.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+  });
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    navLinks.forEach(link => {
+      const section = document.querySelector(link.getAttribute("href"));
+      if (section) sectionObserver.observe(section);
+    });
+  }
   const client = window.supabase?.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
   if (!client) { $("#posts").innerHTML = '<p class="empty">কনটেন্ট লোড করা যায়নি। পরে আবার চেষ্টা করুন।</p>'; return; }
   const safe = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
