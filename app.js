@@ -20,6 +20,13 @@
       const embed = "https://www.facebook.com/plugins/video.php?href=" + encodeURIComponent(parsed.href) + "&show_text=0";
       return '<div class="gallery-video-frame"><iframe src="' + safe(embed) + '" title="' + safe(title) + '" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>';
     }
+    if (host === "canva.com" || host.endsWith(".canva.com")) {
+      if (!/^\/design\/[^/]+\/[^/]+\/watch\/?$/.test(parsed.pathname)) {
+        return '<p class="gallery-media-error">Canva ভিডিওর Watch Embed Link ব্যবহার করুন।</p>';
+      }
+      parsed.searchParams.set("embed", "");
+      return '<div class="gallery-video-frame"><iframe src="' + safe(parsed.href) + '" title="' + safe(title) + '" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>';
+    }
     return '<video controls playsinline preload="metadata" src="' + safe(parsed.href) + '"></video>';
   }
   async function loadGallery() {
