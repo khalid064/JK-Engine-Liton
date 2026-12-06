@@ -69,3 +69,27 @@
 .bmi-reference-note{margin-top:14px!important;font-size:13px}
 @media(max-width:800px){.bmi-range-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:420px){.bmi-range-grid{grid-template-columns:1fr 1fr}.bmi-range{padding:13px 10px}.bmi-range b{font-size:16px}}
+
+
+/* BMI calculator modal window */
+.bmi-launch{padding-top:45px;padding-bottom:45px}
+.bmi-launch-card{max-width:1112px;margin:auto;padding:28px 32px;display:flex;align-items:center;gap:22px;border:1px solid #dce8f8;border-radius:22px;background:linear-gradient(120deg,#f1f7ff,#fff);box-shadow:0 14px 35px #173d700d}
+.bmi-launch-icon{flex:none;width:64px;height:64px;display:grid;place-items:center;border-radius:19px;background:#e2efff;color:#1559c9;font-size:36px}
+.bmi-launch-copy{flex:1}
+.bmi-launch-copy h2{margin:6px 0}
+.bmi-launch-copy .lead{margin:0;font-size:16px}
+.bmi-open-btn{flex:none;border:0;cursor:pointer;font:700 16px "Hind Siliguri",sans-serif}
+.bmi-dialog{width:min(900px,calc(100% - 28px));max-width:900px;max-height:90vh;padding:0;border:1px solid #dce8f8;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 28px 90px #10284e40;overflow:auto}
+.bmi-dialog::backdrop{background:#071a35a6;backdrop-filter:blur(5px)}
+.bmi-dialog-inner{padding:28px}
+.bmi-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.bmi-dialog-head h2{margin:5px 0 0;font-size:30px;color:var(--navy)}
+.bmi-dialog-head h2 span{color:var(--blue)}
+.bmi-close{flex:none;width:42px;height:42px;border:1px solid #dce8f8;border-radius:13px;background:#f4f8ff;color:#31547f;font:400 30px/1 Manrope,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.bmi-close:hover{background:#e5efff;transform:rotate(90deg)}
+.bmi-dialog-intro{margin:8px 0 0;color:var(--muted);line-height:1.7}
+.bmi-dialog .bmi-layout{margin-top:18px}
+.bmi-dialog .bmi-reference{margin-top:18px}
+.bmi-dialog .bmi-disclaimer{margin-bottom:0}
+@media(max-width:700px){.bmi-launch-card{align-items:flex-start;flex-wrap:wrap;padding:23px}.bmi-launch-copy{min-width:calc(100% - 90px)}.bmi-open-btn{width:100%}.bmi-dialog-inner{padding:19px}.bmi-dialog{max-height:92vh;border-radius:19px}.bmi-dialog-head h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.bmi-close{transition:none}}
