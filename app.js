@@ -1,5 +1,56 @@
 (() => {
   const $ = (s) => document.querySelector(s);
+  // Reusable accessible toast notifications for the public website.
+  window.JKNotify = (type, message, duration = 3600) => {
+    const allowed = ["success", "error", "info", "warning"];
+    const kind = allowed.includes(type) ? type : "info";
+    let host = document.querySelector(".jk-notifications");
+    if (!host) {
+      host = document.createElement("div");
+      host.className = "jk-notifications";
+      host.setAttribute("aria-live", "polite");
+      host.setAttribute("aria-relevant", "additions");
+      host.setAttribute("aria-label", "ওয়েবসাইটের নোটিফিকেশন");
+      document.body.appendChild(host);
+    }
+    const icons = { success: "✓", error: "!", info: "i", warning: "⚠" };
+    const titles = { success: "সফল হয়েছে", error: "সমস্যা হয়েছে", info: "তথ্য", warning: "সতর্কতা" };
+    const toast = document.createElement("div");
+    toast.className = "jk-toast " + kind;
+    toast.setAttribute("role", kind === "error" ? "alert" : "status");
+    const icon = document.createElement("span");
+    icon.className = "jk-toast-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = icons[kind];
+    const copy = document.createElement("span");
+    copy.className = "jk-toast-copy";
+    const title = document.createElement("strong");
+    title.className = "jk-toast-title";
+    title.textContent = titles[kind];
+    const body = document.createElement("span");
+    body.className = "jk-toast-message";
+    body.textContent = String(message ?? "");
+    copy.append(title, body);
+    const close = document.createElement("button");
+    close.className = "jk-toast-close";
+    close.type = "button";
+    close.setAttribute("aria-label", "নোটিফিকেশন বন্ধ করুন");
+    close.textContent = "×";
+    let timer;
+    const dismiss = () => {
+      if (!toast.isConnected || toast.classList.contains("is-leaving")) return;
+      clearTimeout(timer);
+      toast.classList.add("is-leaving");
+      toast.addEventListener("animationend", () => toast.remove(), { once: true });
+      window.setTimeout(() => toast.remove(), 300);
+    };
+    close.addEventListener("click", dismiss);
+    toast.append(icon, copy, close);
+    host.appendChild(toast);
+    while (host.children.length > 4) host.firstElementChild.remove();
+    timer = window.setTimeout(dismiss, Math.max(1800, Math.min(Number(duration) || 3600, 9000)));
+    return { dismiss };
+  };
   // Initial page loader: shown once on each full page visit, never on in-page navigation.
   const siteLoader = $("#siteLoader");
   if (siteLoader) {
@@ -35,6 +86,7 @@
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(next);
     try { localStorage.setItem("jk-engine-theme", next); } catch {}
+    window.JKNotify?.("success", next === "dark" ? "ডার্ক মোড চালু হয়েছে।" : "লাইট মোড চালু হয়েছে।");
   });
 
   $("#year").textContent = new Date().getFullYear();
