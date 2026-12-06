@@ -12,9 +12,13 @@ create table if not exists public.visitor_sessions (
   last_seen timestamptz not null default now()
 );
 alter table public.visitor_sessions enable row level security;
-drop policy if exists "public can maintain visitor sessions" on public.visitor_sessions;
-create policy "public can maintain visitor sessions"
-on public.visitor_sessions for all to anon, authenticated
+drop policy if exists "public can insert visitor sessions" on public.visitor_sessions;
+drop policy if exists "public can update visitor sessions" on public.visitor_sessions;
+create policy "public can insert visitor sessions"
+on public.visitor_sessions for insert to anon, authenticated
+with check (true);
+create policy "public can update visitor sessions"
+on public.visitor_sessions for update to anon, authenticated
 using (true) with check (true);
 create index if not exists visitor_sessions_last_seen_idx on public.visitor_sessions(last_seen desc);
 create index if not exists visitor_events_created_path_idx on public.visitor_events(created_at desc, page_path);
