@@ -1,17 +1,28 @@
 (() => {
+  const dialog = document.getElementById("bmiDialog");
+  const openButton = document.getElementById("openBmi");
+  const closeButton = document.getElementById("closeBmi");
   const form = document.getElementById("bmiForm");
   const result = document.getElementById("bmiResult");
   const rangeCards = [...document.querySelectorAll("[data-bmi-range]")];
-  if (!form || !result) return;
+  if (!dialog || !openButton || !closeButton || !form || !result) return;
 
   const showMessage = (message) => {
     result.textContent = message;
     rangeCards.forEach(card => card.classList.remove("is-current"));
   };
 
+  openButton.addEventListener("click", () => {
+    if (typeof dialog.showModal === "function") dialog.showModal();
+  });
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => openButton.focus());
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-
     const age = Number(form.elements.age.value);
     const heightCm = Number(form.elements.height.value);
     const weightKg = Number(form.elements.weight.value);
@@ -42,32 +53,20 @@
     let category = "";
     let range = "";
     let key = "";
-
     if (bmi < 18.5) {
-      category = "কম BMI";
-      range = "১৮.৫-এর কম";
-      key = "low";
+      category = "কম BMI"; range = "১৮.৫-এর কম"; key = "low";
     } else if (bmi < 25) {
-      category = "সাধারণ পরিসর";
-      range = "১৮.৫ – ২৪.৯";
-      key = "normal";
+      category = "সাধারণ পরিসর"; range = "১৮.৫ – ২৪.৯"; key = "normal";
     } else if (bmi < 30) {
-      category = "বেশি BMI";
-      range = "২৫.০ – ২৯.৯";
-      key = "high";
+      category = "বেশি BMI"; range = "২৫.০ – ২৯.৯"; key = "high";
     } else {
-      category = "উচ্চ BMI পরিসর";
-      range = "৩০.০ বা বেশি";
-      key = "very-high";
+      category = "উচ্চ BMI পরিসর"; range = "৩০.০ বা বেশি"; key = "very-high";
     }
-
     rangeCards.forEach(card => card.classList.toggle("is-current", card.dataset.bmiRange === key));
     result.innerHTML = '<span>আপনার BMI</span><strong class="bmi-number">' + bmi.toFixed(1) + '</strong><span class="bmi-category">' + category + '</span><span class="bmi-note">আপনার ফলাফলের সাধারণ পরিসর: <b>' + range + '</b></span><span class="bmi-note">এটি ১৮+ বয়সীদের জন্য সাধারণ স্ক্রিনিং তথ্য; কোনো রোগ নির্ণয় নয়। BMI একা দিয়ে সামগ্রিক স্বাস্থ্য বা শরীরের গঠন বোঝা যায় না।</span>';
   });
 
   form.addEventListener("reset", () => {
-    window.setTimeout(() => {
-      showMessage("বয়স, উচ্চতা ও ওজন লিখে হিসাব করুন।");
-    }, 0);
+    window.setTimeout(() => showMessage("বয়স, উচ্চতা ও ওজন লিখে হিসাব করুন।"), 0);
   });
 })();
