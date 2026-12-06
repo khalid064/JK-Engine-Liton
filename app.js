@@ -1,5 +1,26 @@
 (() => {
   const $ = (s) => document.querySelector(s);
+  // Theme preference: saved choice wins; otherwise follow the device setting.
+  const themeToggle = $("#themeToggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const savedTheme = (() => { try { return localStorage.getItem("jk-engine-theme"); } catch { return null; } })();
+  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    const dark = theme === "dark";
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.setAttribute("aria-label", dark ? "লাইট মোড চালু করুন" : "ডার্ক মোড চালু করুন");
+    themeToggle.querySelector(".theme-icon").textContent = dark ? "☀" : "☾";
+    themeToggle.querySelector(".theme-label").textContent = dark ? "Light" : "Dark";
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b1423" : "#1358c8");
+  };
+  applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : (systemDark ? "dark" : "light"));
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("jk-engine-theme", next); } catch {}
+  });
+
   $("#year").textContent = new Date().getFullYear();
   const menuBtn = $("#menuBtn");
   const nav = $("#nav");
