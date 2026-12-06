@@ -36,14 +36,14 @@ begin
     'today_visitors', (select count(distinct visitor_id) from public.visitor_events where (created_at at time zone 'Asia/Dhaka')::date = (now() at time zone 'Asia/Dhaka')::date),
     'today_page_views', (select count(*) from public.visitor_events where (created_at at time zone 'Asia/Dhaka')::date = (now() at time zone 'Asia/Dhaka')::date),
     'daily', (
-      select coalesce(jsonb_agg(jsonb_build_object('day', d.day, 'visitors', coalesce(v.visitors, 0)) order by d.day), '[]'::jsonb)
+      select coalesce(jsonb_agg(jsonb_build_object('day', d.day::date, 'visitors', coalesce(v.visitors, 0)) order by d.day), '[]'::jsonb)
       from generate_series((now() at time zone 'Asia/Dhaka')::date - 6, (now() at time zone 'Asia/Dhaka')::date, interval '1 day') as d(day)
       left join (
         select (created_at at time zone 'Asia/Dhaka')::date as day, count(distinct visitor_id) as visitors
         from public.visitor_events
         where (created_at at time zone 'Asia/Dhaka')::date >= (now() at time zone 'Asia/Dhaka')::date - 6
         group by 1
-      ) v on v.day = d.day
+      ) v on v.day = d.day::date
     ),
     'pages', (
       select coalesce(jsonb_agg(jsonb_build_object('page', page_path, 'views', views) order by views desc), '[]'::jsonb)
