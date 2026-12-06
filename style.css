@@ -137,3 +137,25 @@ html[data-theme="dark"] .theme-toggle{background:#172943;border-color:#344b6b;co
 html[data-theme="dark"] .theme-toggle:hover{background:#203b60}
 @media(max-width:800px){.header{gap:8px}.theme-toggle{margin-left:auto;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+
+
+/* JK Engine Liton initial loading screen */
+.site-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#f7faff;color:#10284e;opacity:1;visibility:visible;transition:opacity .42s ease,visibility .42s ease}
+.site-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-content{display:flex;flex-direction:column;align-items:center;text-align:center;animation:loaderContentIn .55s ease both}
+.loader-logo{width:78px;height:78px;display:grid;place-items:center;border:1px solid #ffffff99;border-radius:24px;background:linear-gradient(145deg,#0e49ac 0%,#2877e8 55%,#62b4ff 100%);color:#fff;font:800 30px Manrope,sans-serif;letter-spacing:-2px;text-shadow:0 2px 5px #082b6655;box-shadow:0 14px 34px #1559c940,inset 0 1px 0 #ffffff66;animation:loaderGlow 1.8s ease-in-out infinite alternate}
+.loader-brand{margin-top:20px;font:800 17px Manrope,sans-serif;letter-spacing:1.3px;color:#10284e}
+.loader-brand b{color:#1559c9}
+.loader-caption{margin-top:7px;color:#7890b2;font:700 9px Manrope,sans-serif;letter-spacing:2px}
+.loader-track{width:190px;height:4px;margin-top:27px;overflow:hidden;border-radius:20px;background:#dce8f8}
+.loader-track span{display:block;width:42%;height:100%;border-radius:20px;background:linear-gradient(90deg,#1559c9,#62b4ff);animation:loaderProgress 1.15s ease-in-out infinite}
+.loader-message{margin-top:13px;color:#647b9a;font:500 13px "Hind Siliguri",sans-serif}
+@keyframes loaderProgress{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+@keyframes loaderGlow{from{box-shadow:0 10px 26px #1559c933,inset 0 1px 0 #ffffff66}to{box-shadow:0 16px 42px #1559c966,inset 0 1px 0 #ffffff88}}
+@keyframes loaderContentIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+html[data-theme="dark"] .site-loader{background:#0b1423;color:#e5efff}
+html[data-theme="dark"] .loader-brand{color:#e5efff}
+html[data-theme="dark"] .loader-brand b{color:#8fc0ff}
+html[data-theme="dark"] .loader-caption,html[data-theme="dark"] .loader-message{color:#91a8c8}
+html[data-theme="dark"] .loader-track{background:#263a56}
+@media(prefers-reduced-motion:reduce){.site-loader,.loader-content,.loader-logo,.loader-track span{transition:none!important;animation:none!important}.loader-track span{width:100%;transform:none}}
