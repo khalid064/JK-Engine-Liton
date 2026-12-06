@@ -176,3 +176,7 @@ html[data-theme="dark"] .jk-toast-icon{background:color-mix(in srgb,var(--toast-
 html[data-theme="dark"] .jk-toast-close{color:#a9b8ce}html[data-theme="dark"] .jk-toast-close:hover{background:#203b60;color:#fff}
 @media(max-width:600px){.jk-notifications{top:78px;right:12px;width:calc(100vw - 24px)}.jk-toast{padding:11px 10px}}
 @media(prefers-reduced-motion:reduce){.jk-toast,.jk-toast.is-leaving{animation:none;opacity:1;transform:none}.jk-toast.is-leaving{display:none}}
+
+
+/* Health Knowledge home promotion */
+.health-promo{padding-top:10px;padding-bottom:35px}.health-promo-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border:1px solid #d8e6f8;border-radius:22px;background:linear-gradient(115deg,#f0f6ff,#fff)}.health-promo-card h2{margin:8px 0;font-size:30px;color:var(--navy)}.health-promo-card h2 span{color:var(--blue)}.health-promo-card p{max-width:680px;margin:0;color:var(--muted);line-height:1.8}.health-promo-card .btn{flex:none}html[data-theme="dark"] .health-promo-card{background:linear-gradient(115deg,#142945,#101d31);border-color:#2b4160}html[data-theme="dark"] .health-promo-card h2{color:#e5efff}@media(max-width:650px){.health-promo-card{align-items:flex-start;flex-direction:column;padding:23px}.health-promo-card h2{font-size:26px}}
