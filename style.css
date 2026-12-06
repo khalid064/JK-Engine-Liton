@@ -202,3 +202,11 @@ html[data-theme="dark"] .feedback-stars small{color:#a9b8ce}
 html[data-theme="dark"] .feedback-stars label:has(input:checked){background:#3b2d16;border-color:#b9852b}
 @media(max-width:620px){.feedback-launch-section{padding:25px 20px 42px}.feedback-launch-card{align-items:flex-start;flex-wrap:wrap;padding:22px;gap:14px}.feedback-launch-icon{width:48px;height:48px;border-radius:14px;font-size:23px}.feedback-launch-copy{flex-basis:calc(100% - 65px)}.feedback-launch-btn{width:100%;justify-content:center;margin-top:3px}.feedback-dialog-head{padding:21px 20px 18px}.feedback-dialog form{padding:20px}.feedback-stars{justify-content:space-between;gap:5px}.feedback-stars label{min-width:0;flex:1;padding:9px 5px}.feedback-form-bottom{align-items:stretch;flex-direction:column}.feedback-form-bottom .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.feedback-dialog[open],.feedback-launch-btn{animation:none;transition:none}}
+
+
+/* Compact desktop navigation */
+@media(min-width:801px){
+ .header nav{gap:4px;padding:4px;border-radius:13px}
+ .header nav a{gap:6px;padding:8px 10px;font-size:13px;border-radius:9px}
+ .header nav a i{font-size:14px}
+}
