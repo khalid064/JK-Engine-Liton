@@ -93,3 +93,47 @@
 .bmi-dialog .bmi-disclaimer{margin-bottom:0}
 @media(max-width:700px){.bmi-launch-card{align-items:flex-start;flex-wrap:wrap;padding:23px}.bmi-launch-copy{min-width:calc(100% - 90px)}.bmi-open-btn{width:100%}.bmi-dialog-inner{padding:19px}.bmi-dialog{max-height:92vh;border-radius:19px}.bmi-dialog-head h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.bmi-close{transition:none}}
+
+/* Light / dark theme switch */
+:root{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;--ink:#e6edf8;--muted:#a9b8ce;--line:#263a56;--soft:#101d31;--white:#14243b;--navy:#e5efff}
+html[data-theme="dark"] body{background:#0b1423;color:var(--ink)}
+html[data-theme="dark"] .header{background:#0d1929ed;border-color:#263a56}
+html[data-theme="dark"] .brand{color:#e8f1ff}
+html[data-theme="dark"] .brand small{color:#91a8c8}
+html[data-theme="dark"] .header nav{background:#14243a;border-color:#2b4160}
+html[data-theme="dark"] .header nav a{color:#c0cde0}
+html[data-theme="dark"] .header nav a:hover{background:#203b60;color:#8fc0ff}
+html[data-theme="dark"] .header nav a.active{background:linear-gradient(135deg,#1559c9,#347de9);color:#fff}
+html[data-theme="dark"] .hero-art{background:radial-gradient(circle at 50% 50%,#18345a 0,#101e33 48%,transparent 70%)}
+html[data-theme="dark"] .orb{border-color:#294b76}
+html[data-theme="dark"] .orb-two{border-color:#203a5c}
+html[data-theme="dark"] .float-tag{background:#172943;color:#9bc5ff;box-shadow:0 10px 30px #0005}
+html[data-theme="dark"] .section h2,html[data-theme="dark"] .topic h3,html[data-theme="dark"] .post-body h3{color:#e5efff}
+html[data-theme="dark"] .notice{background:#14243a;border-color:#2b4160;border-left-color:#4b91f5;color:#b7c7dd}
+html[data-theme="dark"] .topic,html[data-theme="dark"] .post-card,html[data-theme="dark"] .gallery-item,html[data-theme="dark"] .contact-card{background:#132238;border-color:#293e5d}
+html[data-theme="dark"] .post-card p,html[data-theme="dark"] .topic p,html[data-theme="dark"] .contact-card p{color:#a9b8ce}
+html[data-theme="dark"] .bmi-launch-card{background:linear-gradient(120deg,#142945,#101d31);border-color:#2b4160}
+html[data-theme="dark"] .bmi-launch-icon{background:#1d3b64;color:#9bc5ff}
+html[data-theme="dark"] .bmi-dialog{background:#101d31;color:#e6edf8;border-color:#2b4160}
+html[data-theme="dark"] .bmi-dialog-head h2,html[data-theme="dark"] .bmi-reference h3,html[data-theme="dark"] .bmi-result-card h3{color:#e5efff}
+html[data-theme="dark"] .bmi-card,html[data-theme="dark"] .bmi-result-card,html[data-theme="dark"] .bmi-reference{background:#14243a;border-color:#2b4160}
+html[data-theme="dark"] .bmi-result-card{background:linear-gradient(145deg,#172d4b,#14243a)}
+html[data-theme="dark"] .bmi-field label{color:#d8e5f7}
+html[data-theme="dark"] .bmi-field input{background:#0d1929;border-color:#344b6b;color:#f1f6ff}
+html[data-theme="dark"] .bmi-range{background:#101d31;border-color:#2b4160}
+html[data-theme="dark"] .bmi-range span,html[data-theme="dark"] .bmi-reference>p,html[data-theme="dark"] .bmi-dialog-intro{color:#a9b8ce}
+html[data-theme="dark"] .bmi-range.is-current{background:#1b3658;border-color:#5b9df5}
+html[data-theme="dark"] .bmi-disclaimer{background:#14243a;border-color:#2b4160;border-left-color:#4b91f5;color:#b7c7dd}
+html[data-theme="dark"] .bmi-close{background:#1b2d47;border-color:#344b6b;color:#e1ecfb}
+html[data-theme="dark"] .bmi-close:hover{background:#29466e}
+html[data-theme="dark"] footer{background:#070f1c;border-top:1px solid #263a56}
+html[data-theme="dark"] .menu-btn{background:#172943;border-color:#344b6b}
+html[data-theme="dark"] .menu-btn span{background:#9bc5ff}
+.theme-toggle{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #dce8f8;border-radius:12px;background:#f4f8ff;color:#174f9e;font:700 13px Manrope,"Hind Siliguri",sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.theme-toggle:hover{transform:translateY(-2px);background:#e8f1ff}
+.theme-icon{font-size:17px;line-height:1}
+html[data-theme="dark"] .theme-toggle{background:#172943;border-color:#344b6b;color:#d7e8ff}
+html[data-theme="dark"] .theme-toggle:hover{background:#203b60}
+@media(max-width:800px){.header{gap:8px}.theme-toggle{margin-left:auto;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
