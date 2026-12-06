@@ -132,11 +132,6 @@
     if (error || !data?.length) { $("#posts").innerHTML = '<p class="empty">এখনো কোনো আর্টিকেল প্রকাশিত হয়নি।</p>'; return; }
     $("#posts").innerHTML = data.map(p => '<article class="post-card">'+(p.image_url?'<img loading="lazy" src="'+safe(p.image_url)+'" alt="">':'')+'<div class="post-body"><small>'+new Date(p.created_at).toLocaleDateString("bn-BD")+'</small><h3>'+safe(p.title)+'</h3><p>'+safe(p.excerpt || p.content?.slice(0,130) || "")+'</p></div></article>').join("");
   }
-  async function loadGallery() {
-    const {data,error} = await client.from("gallery").select("id,title,media_url,created_at").eq("published",true).eq("media_type","image").order("created_at",{ascending:false}).limit(12);
-    if(error || !data?.length){$("#galleryGrid").innerHTML='<p class="empty">গ্যালারিতে নতুন ছবি শিগগিরই যুক্ত হবে।</p>';return;}
-    $("#galleryGrid").innerHTML=data.map(g=>'<div class="gallery-item"><img loading="lazy" src="'+safe(g.media_url)+'" alt="'+safe(g.title)+'"><p>'+safe(g.title)+'</p></div>').join("");
-  }
   async function loadSettings(){
     const {data}=await client.from("site_settings").select("key,value");
     (data||[]).forEach(x=>{if(x.key==="whatsapp" && x.value){$("#whatsappLink").href="https://wa.me/"+String(x.value).replace(/\D/g,"");$("#whatsappLink").hidden=false;} if(x.key==="facebook"&&x.value){$("#facebookLink").href=x.value;} if(x.key==="contact_text"&&x.value){$("#contactText").textContent=x.value;}});
@@ -188,5 +183,5 @@
     });
   }
 
-  loadPosts(); loadGallery(); loadSettings(); setupFeedback();
+  loadPosts(); loadSettings(); setupFeedback();
 })();
