@@ -20,27 +20,30 @@
 <section class="section" id="articles"><div class="section-head"><div><div class="section-kicker">LATEST STORIES</div><h2>সাম্প্রতিক <span>আর্টিকেল</span></h2></div><span class="muted">নতুন তথ্য নিয়মিত যুক্ত হবে</span></div><div id="posts" class="post-grid"><p class="empty">আর্টিকেল লোড হচ্ছে...</p></div></section>
 <section class="section soft" id="gallery"><div class="section-kicker">MOMENTS & MEDIA</div><h2>ফটো ও <span>ভিডিও গ্যালারি</span></h2><div id="galleryGrid" class="gallery-grid"><p class="empty">গ্যালারি লোড হচ্ছে...</p></div></section>
 <section class="section contact" id="contact"><div><div class="section-kicker">GET IN TOUCH</div><h2>যোগাযোগ <span>করুন</span></h2><p>প্রশ্ন, মতামত বা সহযোগিতার জন্য যোগাযোগ করুন।</p></div><div class="contact-card"><p><b>JK Engine Liton Rangpur</b></p><p id="contactText">স্বাস্থ্য ও ফিটনেস সচেতনতার প্ল্যাটফর্ম</p><a id="whatsappLink" class="btn primary" href="#" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a><a id="facebookLink" class="social-link" href="#" target="_blank" rel="noopener">Facebook Page ↗</a></div></section>
-<section class="section feedback-section" id="visitorFeedback">
- <div class="feedback-card">
-  <div class="section-kicker">YOUR VOICE MATTERS</div>
-  <h2>আপনার <span>মতামত</span> জানান</h2>
-  <p class="feedback-intro">আমাদের ওয়েবসাইটের অভিজ্ঞতা কেমন হলো? আপনার মূল্যবান মতামত জানালে আমরা আরও ভালো করতে পারব।</p>
-  <form id="feedbackForm">
-   <fieldset class="feedback-rating"><legend>আপনার অভিজ্ঞতাকে কত স্টার দেবেন?</legend>
-    <div class="feedback-stars" role="radiogroup" aria-label="১ থেকে ৫ স্টার রেটিং">
-     <label><input type="radio" name="rating" value="1" required><span aria-hidden="true">★</span><small>১</small></label>
-     <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><small>২</small></label>
-     <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><small>৩</small></label>
-     <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><small>৪</small></label>
-     <label><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><small>৫</small></label>
-    </div>
-   </fieldset>
-   <label class="feedback-label" for="feedbackMessage">আপনার মতামত</label>
-   <textarea id="feedbackMessage" name="message" maxlength="700" minlength="3" placeholder="ওয়েবসাইট সম্পর্কে আপনার মতামত লিখুন..." required></textarea>
-   <div class="feedback-form-bottom"><small>সর্বোচ্চ ৭০০ অক্ষর</small><button class="btn primary" id="feedbackSubmit" type="submit">মতামত জমা দিন ↗</button></div>
-   <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
-  </form>
+<section class="feedback-launch-section" aria-label="Visitor feedback">
+ <div class="feedback-launch-card">
+  <div class="feedback-launch-icon" aria-hidden="true">✦</div>
+  <div class="feedback-launch-copy"><span>WE VALUE YOUR FEEDBACK</span><h2>আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ</h2><p>ওয়েবসাইটের অভিজ্ঞতা সম্পর্কে আপনার মূল্যবান মতামত জানান।</p></div>
+  <button class="feedback-launch-btn" id="openFeedback" type="button">Give Feedback <span aria-hidden="true">↗</span></button>
  </div>
 </section>
+<dialog class="feedback-dialog" id="feedbackDialog" aria-labelledby="feedbackDialogTitle">
+ <div class="feedback-dialog-head"><div><span>YOUR VOICE MATTERS</span><h2 id="feedbackDialogTitle">Give Feedback</h2><p>আপনার অভিজ্ঞতা ও পরামর্শ আমাদের জানান</p></div><button type="button" class="feedback-dialog-close" id="closeFeedback" aria-label="বন্ধ করুন">×</button></div>
+ <form id="feedbackForm">
+  <fieldset class="feedback-rating"><legend>আপনার অভিজ্ঞতাকে কত স্টার দেবেন?</legend>
+   <div class="feedback-stars" role="radiogroup" aria-label="১ থেকে ৫ স্টার রেটিং">
+    <label><input type="radio" name="rating" value="1" required><span aria-hidden="true">★</span><small>১</small></label>
+    <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><small>২</small></label>
+    <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><small>৩</small></label>
+    <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><small>৪</small></label>
+    <label><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><small>৫</small></label>
+   </div>
+  </fieldset>
+  <label class="feedback-label" for="feedbackMessage">আপনার মতামত</label>
+  <textarea id="feedbackMessage" name="message" maxlength="700" minlength="3" placeholder="ওয়েবসাইট সম্পর্কে আপনার মতামত লিখুন..." required></textarea>
+  <div class="feedback-form-bottom"><small>সর্বোচ্চ ৭০০ অক্ষর</small><button class="btn primary" id="feedbackSubmit" type="submit">Submit Feedback ↗</button></div>
+  <p id="feedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
+ </form>
+</dialog>
 </main><footer><span>© <span id="year"></span> JK Engine Liton Rangpur</span><span>সচেতন থাকুন · সুস্থ থাকুন</span><a href="admin.html">Admin</a></footer>
 </body></html>
