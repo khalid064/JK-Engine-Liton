@@ -1,5 +1,21 @@
 (() => {
   const $ = (s) => document.querySelector(s);
+  // Initial page loader: shown once on each full page visit, never on in-page navigation.
+  const siteLoader = $("#siteLoader");
+  if (siteLoader) {
+    let loaderDismissed = false;
+    const dismissLoader = () => {
+      if (loaderDismissed) return;
+      loaderDismissed = true;
+      siteLoader.classList.add("is-hidden");
+      siteLoader.setAttribute("aria-hidden", "true");
+      window.setTimeout(() => siteLoader.remove(), 500);
+    };
+    if (document.readyState === "complete") window.setTimeout(dismissLoader, 250);
+    else window.addEventListener("load", dismissLoader, { once: true });
+    // Safety fallback: do not leave the screen covering the page indefinitely.
+    window.setTimeout(dismissLoader, 4500);
+  }
   // Theme preference: saved choice wins; otherwise follow the device setting.
   const themeToggle = $("#themeToggle");
   const themeMeta = document.querySelector('meta[name="theme-color"]');
