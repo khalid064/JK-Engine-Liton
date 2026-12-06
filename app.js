@@ -162,5 +162,36 @@
     (data||[]).forEach(x=>{if(x.key==="whatsapp" && x.value){$("#whatsappLink").href="https://wa.me/"+String(x.value).replace(/\D/g,"");$("#whatsappLink").hidden=false;} if(x.key==="facebook"&&x.value){$("#facebookLink").href=x.value;} if(x.key==="contact_text"&&x.value){$("#contactText").textContent=x.value;}});
     if($("#whatsappLink").href.endsWith("#")) $("#whatsappLink").hidden=true;
   }
-  loadPosts(); loadGallery(); loadSettings();
+
+  // Visitor feedback: one submission per browser-generated anonymous token.
+  async function setupFeedback(){
+    const form=$("#feedbackForm");if(!form)return;
+    const status=$("#feedbackStatus"),submit=$("#feedbackSubmit");
+    const {data:{user}}=await client.auth.getUser().catch(()=>({data:{user:null}}));
+    if(user){status.textContent="অ্যাডমিন অ্যাকাউন্ট থেকে Feedback জমা দেওয়া যাবে না।";submit.disabled=true;return;}
+    let token="";
+    try{
+      token=localStorage.getItem("jk-feedback-token")||"";
+      if(!/^[0-9a-f-]{36}$/i.test(token)){token=crypto.randomUUID();localStorage.setItem("jk-feedback-token",token);}
+    }catch{status.textContent="এই ব্রাউজারে Feedback জমার জন্য Local Storage চালু থাকতে হবে।";submit.disabled=true;return;}
+    const {data:existing,error:checkError}=await client.from("visitor_feedback").select("id").eq("visitor_token",token).maybeSingle();
+    if(existing){status.textContent="আপনি ইতিমধ্যে মতামত দিয়েছেন। ধন্যবাদ!";form.querySelectorAll("input,textarea,button").forEach(el=>el.disabled=true);return;}
+    if(checkError){status.textContent="Feedback সুবিধাটি প্রস্তুত হয়নি। পরে আবার চেষ্টা করুন।";return;}
+    form.addEventListener("submit",async e=>{
+      e.preventDefault();
+      const rating=Number(new FormData(form).get("rating"));
+      const message=$("#feedbackMessage").value.trim();
+      if(!Number.isInteger(rating)||rating<1||rating>5||message.length<3){status.textContent="একটি রেটিং নির্বাচন করে অন্তত ৩ অক্ষরের মতামত লিখুন।";return;}
+      submit.disabled=true;status.textContent="মতামত জমা হচ্ছে...";
+      const {error}=await client.from("visitor_feedback").insert({visitor_token:token,rating,message});
+      if(error){
+        if(error.code==="23505"){status.textContent="আপনি ইতিমধ্যে মতামত দিয়েছেন। ধন্যবাদ!";form.querySelectorAll("input,textarea,button").forEach(el=>el.disabled=true);}
+        else{status.textContent="জমা দেওয়া যায়নি। একটু পরে আবার চেষ্টা করুন।";submit.disabled=false;}
+        return;
+      }
+      form.reset();status.textContent="আপনার মতামত সফলভাবে জমা হয়েছে। ধন্যবাদ!";form.querySelectorAll("input,textarea,button").forEach(el=>el.disabled=true);
+    });
+  }
+
+  loadPosts(); loadGallery(); loadSettings(); setupFeedback();
 })();
