@@ -163,6 +163,13 @@
     if($("#whatsappLink").href.endsWith("#")) $("#whatsappLink").hidden=true;
   }
 
+
+  // Open feedback form in a focused modal window.
+  const feedbackDialog=$("#feedbackDialog"),openFeedback=$("#openFeedback"),closeFeedback=$("#closeFeedback");
+  openFeedback?.addEventListener("click",()=>{if(feedbackDialog?.showModal)feedbackDialog.showModal();});
+  closeFeedback?.addEventListener("click",()=>feedbackDialog?.close());
+  feedbackDialog?.addEventListener("click",e=>{if(e.target===feedbackDialog)feedbackDialog.close();});
+
   // Visitor feedback: one submission per browser-generated anonymous token.
   async function setupFeedback(){
     const form=$("#feedbackForm");if(!form)return;
