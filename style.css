@@ -210,3 +210,14 @@ html[data-theme="dark"] .feedback-stars label:has(input:checked){background:#3b2
  .header nav a{gap:6px;padding:8px 10px;font-size:13px;border-radius:9px}
  .header nav a i{font-size:14px}
 }
+
+
+/* Restore the original single-column article layout on phones */
+@media(max-width:600px){
+ .post-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .post-card{width:100%;min-width:0}
+ .post-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ .post-body{padding:18px}
+ .post-body h3{font-size:19px;line-height:1.6;overflow-wrap:anywhere}
+ .post-card p{font-size:14px;line-height:1.9;overflow-wrap:anywhere}
+}
