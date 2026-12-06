@@ -61,3 +61,26 @@ do $$ begin
     alter table public.gallery add constraint gallery_aspect_ratio_check check (aspect_ratio in ('9:16','1:1','16:9'));
   end if;
 end $$;
+
+
+-- Visitor feedback system: anonymous public submissions, admin-only reading/deletion.
+create table if not exists public.visitor_feedback (
+ id uuid primary key default gen_random_uuid(),
+ visitor_token uuid not null unique,
+ rating smallint not null check (rating between 1 and 5),
+ message text not null check (char_length(trim(message)) between 3 and 700),
+ created_at timestamptz not null default now()
+);
+alter table public.visitor_feedback enable row level security;
+drop policy if exists "public submit visitor feedback" on public.visitor_feedback;
+create policy "public submit visitor feedback" on public.visitor_feedback
+ for insert to anon, authenticated
+ with check (rating between 1 and 5 and char_length(trim(message)) between 3 and 700);
+drop policy if exists "admins read visitor feedback" on public.visitor_feedback;
+create policy "admins read visitor feedback" on public.visitor_feedback
+ for select to authenticated using (public.is_site_admin());
+drop policy if exists "admins delete visitor feedback" on public.visitor_feedback;
+create policy "admins delete visitor feedback" on public.visitor_feedback
+ for delete to authenticated using (public.is_site_admin());
+grant insert on public.visitor_feedback to anon, authenticated;
+grant select, delete on public.visitor_feedback to authenticated;
