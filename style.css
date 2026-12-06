@@ -54,3 +54,18 @@
 .bmi-disclaimer{margin-top:18px;padding:17px 20px;border:1px solid #dce8f7;border-left:4px solid #347de9;border-radius:12px;background:#f8fbff;color:#596b83;line-height:1.8;font-size:14px}
 @media(max-width:800px){.bmi-layout{grid-template-columns:1fr}.bmi-result-card{min-height:250px}}
 @media(max-width:480px){.bmi-card,.bmi-result-card{padding:21px}.bmi-result-card h3{font-size:20px}}
+
+
+/* BMI reference ranges */
+.bmi-reference{max-width:1112px;margin:22px auto 0;padding:24px;border:1px solid #e0eaf8;border-radius:20px;background:#fff;box-shadow:0 12px 30px #173d700a}
+.bmi-reference h3{margin:0 0 5px;color:#10284e;font-size:21px}
+.bmi-reference>p{margin:0;color:#64748b;line-height:1.7}
+.bmi-range-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.bmi-range{display:flex;flex-direction:column;gap:5px;padding:16px 12px;border:1px solid #e2eaf5;border-radius:13px;background:#f8fbff;transition:border-color .2s,background .2s,box-shadow .2s}
+.bmi-range b{color:#1559c9;font:800 18px Manrope,sans-serif}
+.bmi-range span{color:#52647d;font-weight:600}
+.bmi-range.is-current{border:2px solid #347de9;background:#eaf3ff;box-shadow:0 0 0 3px #347de91a}
+.bmi-range-note{margin-top:12px!important;font-size:13px}
+.bmi-reference-note{margin-top:14px!important;font-size:13px}
+@media(max-width:800px){.bmi-range-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.bmi-range-grid{grid-template-columns:1fr 1fr}.bmi-range{padding:13px 10px}.bmi-range b{font-size:16px}}
